@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Otaku Voyage</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/custom.css" />
+</head>
+
+<body>
+  <div class="main_page">
+    <header class="header">
+      <div class="container header-container">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo">
+          <img src="Images/logo.png" alt="TOV Logo" width="140" />
+        </a>
+
+
+        <!-- 🔹 Hamburger button (visible on mobile) -->
+        <button class="hamburger" id="hamburger">
+          ☰
+        </button>
+
+        <!-- Navigation -->
+        <nav class="main-nav" aria-label="Primary">
+          <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+
+            <!-- Categories Dropdown -->
+            <li class="dropdown" aria-haspopup="true">
+              <a href="#" class="dropdown-toggle" aria-expanded="false">Categories</a>
+
+              <!-- MegaMenu -->
+              <div class="megamenu" role="menu" aria-hidden="true">
+                <div class="megamenu-grid">
+
+                  <!-- left: menu sections -->
+                  <div class="megamenu-left">
+                    <div class="menu-section">
+                      <button class="section-toggle has-arrow" aria-expanded="false">By Genre</button>
+                      <ul class="section-list">
+                        <li><a href="#">One Piece</a></li>
+                        <li><a href="#">Demon Slayer</a></li>
+                        <li><a href="#">Attack on Titan</a></li>
+                        <li><a href="#">Naruto</a></li>
+                        <li><a href="#">Bleach</a></li>
+                      </ul>
+                    </div>
+
+                    <div class="menu-section">
+                      <button class="section-toggle has-arrow" aria-expanded="false">Korean</button>
+                      <ul class="section-list">
+                        <li><a href="#">K-Dramas</a></li>
+                        <li><a href="#">BTS</a></li>
+                        <li><a href="#">Black Pink</a></li>
+                        <li><a href="#">K-Pop</a></li>
+                      </ul>
+                    </div>
+
+                    <div class="menu-section">
+                      <button class="section-toggle has-arrow" aria-expanded="false">Miscellaneous</button>
+                      <ul class="section-list">
+                        <li><a href="#">Gaming</a></li>
+                        <li><a href="#">Sports</a></li>
+                      </ul>
+                    </div>
+
+                    <div class="menu-section">
+                      <button class="section-toggle has-arrow" aria-expanded="false">By Product</button>
+                      <ul class="section-list">
+                        <li><a href="#">Hoodies / Sweatshirts</a></li>
+                        <li><a href="#">T-Shirts</a></li>
+                        <li><a href="#">Posters</a></li>
+                        <li><a href="#">Mugs</a></li>
+                        <li><a href="#">Keychains</a></li>
+                        <li><a href="#">Action Figures</a></li>
+                        <li><a href="#">Life-size Katanas</a></li>
+                        <li><a href="#">Mini Katanas</a></li>
+                        <li><a href="#">Music Boxes</a></li>
+                        <li><a href="#">Mobile Covers</a></li>
+                        <li><a href="#">Badges</a></li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- right: banner -->
+                  <div class="megamenu-right">
+                    <a href="category.html" class="banner">
+                      <img src="assets/images/menu/banner-1.jpg" alt="Banner">
+                      <div class="banner-text">
+                        Otaku <br> Special <br><span><strong>Sale</strong></span>
+                      </div>
+                    </a>
+                  </div>
+
+                </div>
+              </div>
+            </li>
+
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="policies.html">Policies</a></li>
+          </ul>
+        </nav>
+
+        <!-- Search -->
+        <div class="header-search" role="search">
+          <form action="#" method="get" class="search-form">
+            <input type="search" name="q" placeholder="Search product ..." aria-label="Search" />
+            <button type="submit" class="search-btn" aria-label="Search">🔍</button>
+          </form>
+        </div>
+
+        <!-- Right -->
+        <div class="header-right">
+          <a href="login.html" class="login-btn">Log in / Sign up</a>
+        </div>
+
+      </div>
+    </header>
+  </div>
+
+  <!-- Small JS to support hover + touch toggle -->
+  <script>
+    (function () {
+      const BREAKPOINT = 992;
+
+      // Utility
+      const isMobileWidth = () => window.innerWidth <= BREAKPOINT;
+
+      // find dropdowns
+      const dropdowns = document.querySelectorAll('.dropdown');
+
+      function closeAll() {
+        dropdowns.forEach(d => {
+          d.classList.remove('show');
+          const toggle = d.querySelector('.dropdown-toggle');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+          const menu = d.querySelector('.megamenu');
+          if (menu) menu.setAttribute('aria-hidden', 'true');
+        });
+      }
+
+      // Desktop: pointerenter/leave to show
+      function attachDesktopBehavior(d) {
+        d.addEventListener('pointerenter', () => {
+          d.classList.add('show');
+          const toggle = d.querySelector('.dropdown-toggle');
+          if (toggle) toggle.setAttribute('aria-expanded', 'true');
+          const menu = d.querySelector('.megamenu');
+          if (menu) menu.setAttribute('aria-hidden', 'false');
+        });
+        d.addEventListener('pointerleave', () => {
+          d.classList.remove('show');
+          const toggle = d.querySelector('.dropdown-toggle');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+          const menu = d.querySelector('.megamenu');
+          if (menu) menu.setAttribute('aria-hidden', 'true');
+        });
+      }
+
+      // Mobile: click to toggle megamenu, and click section toggles inside
+      function attachMobileBehavior(d) {
+        const toggle = d.querySelector('.dropdown-toggle');
+        const menu = d.querySelector('.megamenu');
+        if (!toggle || !menu) return;
+
+        toggle.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          const isOpen = d.classList.toggle('show');
+          toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        });
+
+        // Sections toggles
+        const sectionToggles = d.querySelectorAll('.section-toggle');
+        sectionToggles.forEach(tx => {
+          tx.addEventListener('click', function (ev) {
+            // on mobile, expand/collapse the section's ul
+            const parent = tx.closest('.menu-section');
+            const list = parent.querySelector('.section-list');
+            const open = parent.classList.toggle('open');
+            tx.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (list) {
+              list.style.display = open ? 'block' : 'none';
+            }
+          });
+        });
+      }
+
+      // Initialize
+      function init() {
+        // ensure menu lists are hidden on mobile initially
+        document.querySelectorAll('.menu-section .section-list').forEach(ul => {
+          ul.style.display = isMobileWidth() ? 'none' : 'block';
+        });
+
+        // clean events then attach
+        dropdowns.forEach(d => {
+          // remove previously attached listeners by cloning
+          const newD = d.cloneNode(true);
+          d.parentNode.replaceChild(newD, d);
+        });
+
+        // re-select after clone
+        const fresh = document.querySelectorAll('.dropdown');
+        fresh.forEach(d => {
+          if (isMobileWidth()) {
+            attachMobileBehavior(d);
+          } else {
+            attachDesktopBehavior(d);
+          }
+        });
+      }
+
+      // Click outside to close
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.dropdown')) {
+          closeAll();
+        }
+      });
+
+      // Close on ESC
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAll();
+      });
+
+      // Re-init on resize (switch behaviors)
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(init, 120);
+      });
+
+      // first init
+      document.addEventListener('DOMContentLoaded', init);
+      // in case DOMContentLoaded already fired
+      if (document.readyState === 'complete' || document.readyState === 'interactive') init();
+    })();
+
+  </script>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mainNav = document.getElementById('main-nav');
+
+    hamburger.addEventListener('click', () => {
+      mainNav.classList.toggle('show');
+    });
+  </script>
+
+</body>
+
+</html>

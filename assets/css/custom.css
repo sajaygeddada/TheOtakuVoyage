@@ -1,0 +1,380 @@
+/* ===========================
+   custom.css — header & megamenu
+   =========================== */
+
+/* header */
+.header {
+    background: #ffffff;
+    color: #00a6f3;
+    position: relative;
+    /* important so absolute children are positioned correctly */
+    overflow: visible;
+    /* ensure dropdown isn't clipped */
+    padding: 12px 0;
+    border-bottom: 2px solid rgba(255, 71, 87, 0.06);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+/* logo */
+.logo img {
+    display: block;
+    height: 48px;
+}
+
+/* main nav */
+.main-nav {
+    flex: 1 1 auto;
+    margin-left: 18px;
+}
+
+.menu {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    list-style: none;
+}
+
+.menu>li {
+    position: relative;
+}
+
+.menu a {
+    color: #00a6f3;
+    padding: 6px 8px;
+    font-weight: 500;
+}
+
+/* search */
+.header-search {
+    margin-left: 10px;
+    flex: 0 0 auto;
+
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #00a6f3;
+}
+
+.search-form input[type="search"] {
+    background: #ffffff;
+    color: #00a6f3;
+    border: 5px;
+    padding: 8px 12px;
+    outline: none;
+    width: 220px;
+}
+
+.search-btn {
+    background: #00a6f3;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* login */
+.header-right {
+    margin-left: 12px;
+}
+
+.login-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #00a6f3, #00a6f3);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* MEGAMENU */
+.dropdown {
+    position: relative;
+}
+
+/* megamenu base */
+.megamenu {
+    display: none;
+    /* toggled via .show or hover */
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: #ffffff;
+    color: #00a6f3;
+    padding: 18px;
+    min-width: 760px;
+    max-width: calc(100vw - 40px);
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+}
+
+/* show class (JS adds this on desktop/mobile click) */
+.dropdown.show>.megamenu,
+.dropdown:hover>.megamenu {
+    display: block;
+    animation: fadeIn .14s ease both;
+}
+
+/* grid inside megamenu: left sections + right banner */
+.megamenu-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 18px;
+    align-items: start;
+}
+
+/* left: split sections into two columns */
+.megamenu-left {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+/* each menu section */
+.menu-section .section-toggle {
+    display: block;
+    background: transparent;
+    border: none;
+    color: #00a6f3;
+    font-weight: 600;
+    padding: 6px 4px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.menu-section .section-toggle.has-arrow::after {
+    content: "▸";
+    float: right;
+    opacity: .8;
+}
+
+/* list of links */
+.menu-section .section-list {
+    margin-top: -2px;
+}
+
+.menu-section .section-list li {
+    margin: 0 0;
+}
+
+.menu-section .section-list a {
+    color: #000000;
+    font-size: 14px;
+    display: block;
+    padding: 0px 20px;
+    border-radius: 0px;
+}
+
+.menu-section .section-list a:hover {
+    color: #00a6f37a;
+    transform: translateX(4px);
+}
+
+/* right banner */
+.megamenu-right .banner {
+    display: block;
+    overflow: hidden;
+    border-radius: 8px;
+    position: relative;
+}
+
+.megamenu-right .banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.banner-text {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.banner-text span {
+    color: #00a6f3;
+}
+
+/* small animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === Submenu behavior for non-mobile ===
+   For desktop we rely on hover + pointerenter events handled by JS above.
+   For mobile the script toggles 'open' class and manipulates inline display.
+*/
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .header-container {
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .menu {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        padding: 8px 0;
+    }
+
+    .megamenu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        margin-top: 6px;
+        box-shadow: none;
+        padding: 14px;
+        border-radius: 6px;
+    }
+
+    .megamenu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .megamenu-left {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-text {
+        font-size: 18px;
+    }
+
+    /* on mobile show/hide lists by JS: .menu-section.open > .section-list { display:block } */
+    .menu-section .section-list {
+        display: none;
+    }
+
+    .menu-section.open .section-list {
+        display: block;
+        margin-top: 8px;
+    }
+
+    .section-toggle.has-arrow::after {
+        content: "▾";
+    }
+
+    /* down arrow for mobile */
+    .search-form input {
+        width: 140px;
+    }
+}
+
+
+/* Underline effect on hover for menu items */
+/* Underline effect on hover with same direction in/out */
+.menu>li>a {
+    position: relative;
+    padding: 6px 8px;
+    overflow: hidden;
+    /* ensures animation doesn't overflow */
+}
+
+.menu>li>a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0px;
+    width: 100%;
+    height: 0.5px;
+    background: #00a6f3;
+    /* underline color */
+    transform: scaleX(0);
+    transform-origin: left;
+    /* always from left side */
+    transition: transform 0.3s ease;
+}
+
+.menu>li>a:hover::after,
+.menu>li>a:focus::after {
+    transform: scaleX(1);
+    /* expand from left */
+}
+
+/* Remove bullets and padding from all menus */
+ul,
+li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Hide hamburger by default (desktop) */
+.hamburger {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 70px;
+        /* below header */
+        left: 0;
+        width: 100%;
+        background: #222;
+        display: none;
+        /* hidden by default */
+        flex-direction: column;
+        padding: 20px;
+        z-index: 9999;
+    }
+
+    .main-nav.show {
+        display: flex;
+        /* visible when toggled */
+    }
+
+    .main-nav ul.menu {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-nav ul.menu li a {
+        color: #fff;
+        font-size: 18px;
+    }
+
+    /* Search + right buttons stack */
+    .header-search,
+    .header-right {
+        display: none;
+    }
+}
